@@ -1,0 +1,13 @@
+*~
+*.orig
+*.rej
+/.idea
+/cache/*
+!/cache/.htaccess
+/images/*
+!/images/.htaccess
+!/images/README
+/sitemaps/*
+!/sitemaps/.gitkeep
+/LocalSettings.php
+
