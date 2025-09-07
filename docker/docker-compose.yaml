@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: mediawiki_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mediawiki
+      POSTGRES_USER: mediawiki
+      POSTGRES_PASSWORD: mediawikipassword
+    ports:
+      - 5433:5432
+
+  mediawiki:
+    build:
+      context: ..
+      dockerfile: docker/app/Dockerfile
+    restart: always
+    ports:
+      - 8080:80
+    links:
+      - postgres
+    volumes:
+      - mediawiki_images:/var/www/html/images
+    depends_on:
+      - postgres
+    environment:
+      - DB_HOST=postgres
+      - DB_NAME=mediawiki
+      - DB_USER=mediawiki
+      - DB_PASSWORD=mediawikipassword
+
+  nginx:
+    image: nginx:alpine
+    container_name: mediawiki_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ..:/var/www/html:ro
+      - ../nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - mediawiki_images:/var/www/html/images
+    depends_on:
+      - mediawiki
+
+volumes:
+  postgres_data:
+  mediawiki_images:

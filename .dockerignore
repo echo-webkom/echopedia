@@ -1,0 +1,12 @@
+.git
+.gitignore
+README.md
+docker-compose.yml
+nginx.conf
+Dockerfile
+.dockerignore
+docs/
+tests/
+maintenance/
+.DS_Store
+*.log
