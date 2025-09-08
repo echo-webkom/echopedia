@@ -65,10 +65,10 @@ $wgEnableSidebarCache = false;
 $wgEnableMetaDescriptionFunctions = true;
 
 # Secret key
-$wgSecretKey = "your-secret-key-here-change-this-in-production";
+$wgSecretKey = $_ENV["WG_SECRET_KEY"] ?? "your-secret-key-here-change-this-in-production";
 
 # Site upgrade key
-$wgUpgradeKey = "your-upgrade-key-here";
+$wgUpgradeKey = $_ENV["WG_UPGRADE_KEY"] ?? "your-upgrade-key-here";
 
 # Default skin
 $wgDefaultSkin = "vector-2022";
